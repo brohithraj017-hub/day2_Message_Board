@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/api/messages"
+method: POST
+headers:
+  Content-Type: text/plain
+body:
+  type: text
+  content: Hello
+scripts:
+  - type: afterResponse
+    code: pm.test("Expected HTTP 415", function () { pm.response.to.have.status(415); });
+    language: text/javascript
+order: 8000

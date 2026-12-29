@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/api/messages"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"text":"   Good    morning   "}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Expected HTTP 201", function () { pm.response.to.have.status(201); });
+      pm.test("Check response body", function () { pm.expect(pm.response.json().text).to.eql("Good morning"); });
+    language: text/javascript
+order: 3000
